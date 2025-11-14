@@ -1,0 +1,52 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+---
+
+<Layout>
+  <Container>
+    <!-- Hero Section -->
+    <section class="py-12 bg-gradient-to-r from-blue-50 to-indigo-50">
+      <div class="max-w-6xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          Dr. Jaime Lumbán
+        </h1>
+        <p class="text-xl text-blue-600 font-semibold mb-8">
+          Especialista certificado en oídos, nariz y garganta
+        </p>
+        <h2 class="text-3xl font-bold text-gray-700">
+          Certificaciones y Reconocimientos
+        </h2>
+      </div>
+    </section>
+
+    <!-- Images Grid -->
+    <section class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Aquí irán tus imágenes -->
+          <div
+            class="bg-gray-100 rounded-lg p-8 flex items-center justify-center min-h-[300px]"
+          >
+            <img src="/certificado1.png" alt="" />
+          </div>
+          <div
+            class="bg-gray-100 rounded-lg p-8 flex items-center justify-center min-h-[300px]"
+          >
+            <img src="/certificado2.png" alt="" />
+          </div>
+          <div
+            class="bg-gray-100 rounded-lg p-8 flex items-center justify-center min-h-[300px]"
+          >
+            <img src="/certificado3.jpg" alt="" />
+          </div>
+          <div
+            class="bg-gray-100 rounded-lg p-8 flex items-center justify-center min-h-[300px]"
+          >
+            <img src="/certificado4.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </Container>
+</Layout>

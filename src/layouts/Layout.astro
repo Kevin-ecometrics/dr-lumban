@@ -1,22 +1,91 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import Navbar from "@components/Navbar";
+import Footer from "@components/Footer.astro";
+import "@styles/global.css";
+import { ClientRouter } from "astro:transitions";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+const siteUrl = "https://drlumban.com";
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Title: entre 30 y 65 caracteres -->
+    <title>Dr. Jaime Lumbán — Otorrinolaringólogo en Tijuana</title>
+
+    <!-- Description -->
+    <meta
+      name="description"
+      content="El Dr. Jaime Lumbán, otorrinolaringólogo certificado en Tijuana con más de 23 años de experiencia. Especialista en oído, nariz y garganta. Atención profesional y personalizada."
+    />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Robots -->
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large"
+    />
+
+    <!-- Author / Publisher -->
+    <meta name="author" content="Dr. Jaime Lumbán" />
+    <meta name="publisher" content="Ecommetrica" />
+
+    <!-- Keywords (opcional) -->
+    <meta
+      name="keywords"
+      content="otorrinolaringólogo Tijuana, Dr Lumbán, oídos, nariz, garganta, cirugía nasal, apnea, sinusitis"
+    />
+
+    <!-- Open Graph -->
+    <!-- <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dr. Jaime Lumbán — Otorrinolaringólogo en Tijuana" />
+    <meta
+      property="og:description"
+      content="Especialista en oído, nariz y garganta con más de 23 años de experiencia. Atención médica de calidad en Tijuana."
+    />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={`${siteUrl}/og-image.jpg`} />
+    <meta property="og:locale" content="es_MX" /> -->
+
+    <!-- JSON-LD (schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Physician",
+        "name": "Dr. Jaime Lumbán",
+        "image": "https://drlumban.com/profile.jpg",
+        "description": "Otorrinolaringólogo certificado con más de 23 años de experiencia en tratamientos de oído, nariz y garganta.",
+        "medicalSpecialty": "Otolaryngology",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Leona Vicario 1451, Zona Urbana Río Tijuana",
+          "addressLocality": "Tijuana",
+          "addressRegion": "Baja California",
+          "postalCode": "22010",
+          "addressCountry": "MX"
+        },
+        "telephone": "+52 664 123 4567",
+        "url": "https://drlumban.com",
+        "sameAs": [
+          "https://www.facebook.com/drlumban",
+          "https://www.instagram.com/drlumban"
+        ]
+      }
+    </script>
+    <ClientRouter />
+  </head>
+
+  <body>
+    <Navbar client:visible />
+    <slot />
+    <Footer client:visible />
+  </body>
+</html>

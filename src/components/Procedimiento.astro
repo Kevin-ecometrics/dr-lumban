@@ -1,0 +1,167 @@
+---
+// ServicesGrid.astro
+interface Service {
+  id: number;
+  title: string;
+  image: string;
+  alt: string;
+  description?: string;
+}
+
+const services: Service[] = [
+  {
+    id: 1,
+    title: "RINOPLASTIA",
+    image: "/proce1.jpg",
+    alt: "Mujer mostrando su nariz después de rinoplastia",
+    description: "Cirugía cosmética y funcional de nariz"
+  },
+  {
+    id: 2,
+    title: "RONQUIDO Y APNEA DEL SUEÑO",
+    image: "/proce2.jpg",
+    alt: "Pareja en cama con problemas de ronquido",
+    description: "Tratamiento para mejorar la calidad del sueño"
+  },
+  {
+    id: 3,
+    title: "SINUSITIS",
+    image: "/proce3.jpg",
+    alt: "Persona con dolor de sinusitis",
+    description: "Alivio de infecciones e inflamación sinusal"
+  },
+  {
+    id: 4,
+    title: "ALERGIAS",
+    image: "/proce4.jpg",
+    alt: "Hombre estornudando por alergias",
+    description: "Diagnóstico y tratamiento de alergias"
+  },
+  {
+    id: 5,
+    title: "PÉRDIDA DE AUDICIÓN",
+    image: "/proce5.jpg",
+    alt: "Hombre con la mano en el oído",
+    description: "Evaluación y soluciones auditivas"
+  },
+  {
+    id: 6,
+    title: "MAREO Y VÉRTIGO",
+    image: "/proce6.jpg",
+    alt: "Mujer con síntomas de vértigo",
+    description: "Tratamiento de trastornos del equilibrio"
+  },
+  {
+    id: 7,
+    title: "OTORRINOPEDIATRÍA",
+    image: "/proce7.jpg",
+    alt: "Niño en consulta otorrinopediátrica",
+    description: "Atención especializada para niños"
+  },
+  {
+    id: 8,
+    title: "TRANSTORNOS DE LA VOZ",
+    image: "/proce8.jpg",
+    alt: "Mujer con problemas de voz",
+    description: "Rehabilitación y cuidado de la voz"
+  },
+  {
+    id: 9,
+    title: "GARGANTA",
+    image: "/proce9.jpg",
+    alt: "Persona tocando su garganta con dolor",
+    description: "Tratamiento de afecciones de garganta"
+  }
+];
+---
+
+<section class="py-20 px-6 bg-gradient-to-b from-white via-sky-50/30 to-white relative overflow-hidden">
+  <!-- Decoración de fondo -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-[#7fc4e8]/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#b8d85e]/5 rounded-full blur-3xl"></div>
+  
+  <div class="container mx-auto max-w-7xl relative z-10">
+    <!-- Título de sección mejorado -->
+    <div class="text-center mb-16">
+      <p class="text-[#b8d85e] font-semibold text-sm uppercase tracking-wider mb-3">Especialidades Médicas</p>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-light text-gray-700 mb-4">
+        Nuestros <span class="text-[#7fc4e8] font-semibold">Servicios</span>
+      </h2>
+      <div class="w-32 h-1 bg-gradient-to-r from-[#7fc4e8] via-[#b8d85e] to-[#5c9ec4] mx-auto rounded-full"></div>
+      <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-lg">
+        Atención especializada en Otorrinolaringología con más de 23 años de experiencia
+      </p>
+    </div>
+
+    <!-- Grid de servicios mejorado -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+      {services.map((service, index) => (
+        <article 
+          class="group relative overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 transform hover:scale-[1.03] hover:-translate-y-2 cursor-pointer bg-white"
+          style={`animation: fadeInUp 0.6s ease-out ${index * 0.1}s forwards; opacity: 0;`}
+        >
+          <!-- Imagen con overlay mejorado -->
+          <div class="relative h-72 md:h-80 overflow-hidden">
+            <img
+              src={service.image}
+              alt={service.alt}
+              class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-2"
+              loading="lazy"
+            />
+            
+            {/* <!-- Overlay gradiente dinámico -->
+            <div class="absolute inset-0 bg-gradient-to-t from-[#5c9ec4]/90 via-[#7fc4e8]/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500"></div>
+            
+            <!-- Icono decorativo -->
+            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 group-hover:translate-x-0">
+              <svg class="w-6 h-6 text-[#7fc4e8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div> */}
+
+            <!-- Número de servicio -->
+            <div class="absolute top-4 left-4 bg-[#b8d85e] text-white font-bold text-sm px-3 py-1 rounded-full shadow-lg">
+              0{service.id}
+            </div>
+          </div>
+
+          <!-- Contenido de texto mejorado -->
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-white via-white to-white/95 backdrop-blur-md p-6 transform transition-all duration-500 group-hover:pb-8">
+            <h3 class="text-center text-lg md:text-xl font-bold text-[#5c9ec4] tracking-wide uppercase mb-2 group-hover:text-[#7fc4e8] transition-colors duration-300">
+              {service.title}
+            </h3>
+            
+            {service.description && (
+              <p class="text-center text-gray-600 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 max-h-0 group-hover:max-h-20 overflow-hidden">
+                {service.description}
+              </p>
+            )}
+
+
+          </div>
+
+          <!-- Borde decorativo -->
+          <div class="absolute inset-0 border-4 border-transparent group-hover:border-[#b8d85e] transition-all duration-500 rounded-3xl pointer-events-none"></div>
+          
+          <!-- Efecto de brillo -->
+          <div class="absolute inset-0 bg-gradient-to-br from-white/0 via-white/10 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+        </article>
+      ))}
+    </div>
+
+
+  </div>
+</section>
+
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import Layout from "@layouts/Layout.astro";
+
+const allPages = import.meta.glob("/src/pages/**/*.astro", { eager: true });
+
+// Generar páginas desde los archivos
+const generatedPages = Object.entries(allPages)
+  .map(([filePath, page]: [string, any]) => {
+    let url = filePath
+      .replace("/src/pages", "")
+      .replace(/\/index\.astro$/, "")
+      .replace(/\.astro$/, "")
+      .replace(/\[.*\]/, "");
+
+    if (url === "") url = "/";
+
+    let title = page.frontmatter?.title;
+
+    if (!title) {
+      title =
+        url === "/"
+          ? "Inicio"
+          : (url.replace("/", "").split("/").pop() ?? "")
+              .replace(/-/g, " ")
+              .replace(/\b\w/g, (l) => l.toUpperCase());
+    }
+
+    return { url, title: title || "Página sin título", filePath };
+  })
+  .filter(
+    (page) =>
+      page.url &&
+      !page.url.includes("404") &&
+      !page.url.includes("sitemap") &&
+      !page.filePath.includes("/_")
+  );
+
+// Asegurar que la página principal esté incluida
+const sitemapPages = [
+  { url: "/", title: "Inicio" },
+  ...generatedPages.filter((page) => page.url !== "/"),
+].sort((a, b) => a.url.localeCompare(b.url));
+---
+
+<Layout title="Mapa del sitio | Tu Sitio">
+  <main class="max-w-4xl mx-auto py-12 px-6">
+    <h1 class="text-3xl font-bold mb-8">Mapa del sitio</h1>
+    <ul class="list-disc list-inside space-y-2">
+      {
+        sitemapPages.map((page) => (
+          <li>
+            <a href={page.url} class="text-blue-600 hover:underline">
+              {page.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>

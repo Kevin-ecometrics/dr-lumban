@@ -1,0 +1,201 @@
+---
+// Footer.astro
+interface Link {
+  text: string;
+  href: string;
+}
+
+const enlaces: Link[] = [
+  { text: "Cosmética de Nariz", href: "/cosmetica-nariz/" },
+  { text: "Sinusitis", href: "/sinusitis/" },
+  { text: "Ronquidos", href: "/ronquidos/" },
+  { text: "Apnea del Sueño", href: "/apnea-sueno/" },
+  { text: "Otorrinopediatría", href: "/otorrinopediatria/" },
+];
+---
+
+<footer class="bg-gradient-to-b from-gray-100 to-gray-200 py-12 px-6">
+  <div class="container mx-auto max-w-7xl">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+      <!-- Columna 1: Enlaces -->
+      <div>
+        <h3
+          class="text-2xl font-light text-[#b8d85e] mb-6 uppercase tracking-wide"
+        >
+          Enlaces
+        </h3>
+        <nav class="space-y-3">
+          {
+            enlaces.map((link) => (
+              <a
+                href={link.href}
+                class="block text-[#7fc4e8] hover:text-[#5c9ec4] transition-colors duration-300 font-medium text-base"
+              >
+                {link.text}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <!-- Columna 2: Ubicación del Consultorio -->
+      <div>
+        <h3
+          class="text-2xl font-light text-[#b8d85e] mb-6 uppercase tracking-wide"
+        >
+          Ubicación del Consultorio
+        </h3>
+
+        <!-- Mapa -->
+        <div
+          class="mb-6 rounded-lg overflow-hidden shadow-lg border-2 border-[#7fc4e8]/30"
+        >
+          <img
+            src="/mapa.png"
+            alt="Mapa de ubicación del consultorio Dr. Lumbán"
+            class="w-full h-auto"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Dirección -->
+        <div class="text-gray-600 text-center">
+          <p class="font-medium">
+            Leona Vicario 1451, Zona Urbana Río Tijuana,
+          </p>
+          <p class="font-medium">22010 Tijuana, B.C.</p>
+        </div>
+      </div>
+
+      <!-- Columna 3: Contacto -->
+      <div>
+        <h3
+          class="text-2xl font-light text-[#b8d85e] mb-6 uppercase tracking-wide"
+        >
+          Contacto
+        </h3>
+
+        <div class="space-y-4">
+          <!-- Teléfono Consultorio -->
+          <div class="flex items-start gap-3">
+            <svg
+              class="w-6 h-6 text-[#7fc4e8] flex-shrink-0 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+              ></path>
+            </svg>
+            <div>
+              <p class="text-gray-700 font-semibold text-sm">Consultorio:</p>
+              <a
+                href="tel:6646842364"
+                class="text-[#7fc4e8] hover:text-[#5c9ec4] transition-colors duration-300 font-medium"
+              >
+                (664) 684 2364
+              </a>
+              <span class="text-gray-600"> | </span>
+              <a
+                href="tel:6646388135"
+                class="text-[#7fc4e8] hover:text-[#5c9ec4] transition-colors duration-300 font-medium"
+              >
+                (664) 638 8135
+              </a>
+            </div>
+          </div>
+
+          <!-- Teléfono USA -->
+          <div class="flex items-start gap-3">
+            <svg
+              class="w-6 h-6 text-[#7fc4e8] flex-shrink-0 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+              ></path>
+            </svg>
+            <div>
+              <p class="text-gray-700 font-semibold text-sm">Desde USA:</p>
+              <a
+                href="tel:6197137722"
+                class="text-[#7fc4e8] hover:text-[#5c9ec4] transition-colors duration-300 font-medium"
+              >
+                (619) 713 7722
+              </a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-start gap-3">
+            <svg
+              class="w-6 h-6 text-[#7fc4e8] flex-shrink-0 mt-1"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+              ></path>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+              ></path>
+            </svg>
+            <div>
+              <p class="text-gray-700 font-semibold text-sm">E-mail:</p>
+              <a
+                href="mailto:jaimelumban@gmail.com"
+                class="text-[#7fc4e8] hover:text-[#5c9ec4] transition-colors duration-300 font-medium break-all"
+              >
+                jaimelumban@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Botón CTA -->
+          <div class="pt-4">
+            <a
+              href="/contacto/"
+              class="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#7fc4e8] to-[#5c9ec4] text-white font-semibold px-6 py-3 rounded-lg hover:from-[#5c9ec4] hover:to-[#4a87a8] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 w-full md:w-auto"
+            >
+              <span>SOLICITA TU CONSULTA</span>
+              <svg
+                class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separador -->
+    <div
+      class="h-px bg-gradient-to-r from-transparent via-[#7fc4e8] to-transparent my-8"
+    >
+    </div>
+
+    <!-- Copyright -->
+    <div class="text-center text-gray-600 text-sm">
+      <p>
+        Copyright {new Date().getFullYear()}, Dr. Lumbán. Todos los Derechos
+        Reservados. Sitio por
+        <a
+          href="https://ecommetrica.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#7fc4e8] hover:text-[#5c9ec4] font-semibold transition-colors duration-300"
+        >
+          Ecommetrica
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

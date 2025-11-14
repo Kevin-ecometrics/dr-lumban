@@ -1,0 +1,122 @@
+---
+// AboutDoctor.astro
+interface Props {
+  className?: string;
+}
+
+const { className = "" } = Astro.props;
+---
+
+<section
+  class={`py-16 px-6 bg-gradient-to-b from-sky-50 to-white ${className}`}
+>
+  <div class="container mx-auto max-w-7xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Contenido de texto -->
+      <div class="space-y-6">
+        <!-- Título -->
+        <div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-light text-gray-600">
+            Acerca del <span class="text-[#7fc4e8] font-normal"
+              >Dr. Jaime Lumbán</span
+            >
+          </h2>
+          <div
+            class="w-full h-[2px] bg-gradient-to-r from-[#7fc4e8] via-[#b8d85e] to-transparent mt-4 rounded-full"
+          >
+          </div>
+        </div>
+
+        <!-- Descripción -->
+        <div
+          class="space-y-4 text-gray-600 text-base md:text-lg leading-relaxed"
+        >
+          <p>
+            Con más de 23 años de experiencia, el Dr. Lumbán ofrece a sus
+            pacientes las técnicas más actualizadas en el tratamiento de oídos,
+            nariz y garganta, mínimamente invasivos, en un ambiente seguro y
+            agradable, dando atención a pacientes de México, Estados Unidos y
+            otros países.
+          </p>
+
+          <p>
+            Ha desarrollado la reputación de ofrecer una atención médica
+            excepcional a cada uno de sus pacientes, basando su práctica en la
+            honestidad, integridad y dedicación a la excelencia en la <strong
+              class="text-[#5c9ec4] font-semibold">Otorrinolaringología</strong
+            >.
+          </p>
+
+          <p>
+            El Dr. Lumbán se encuentra certificado por la Academia Americana de
+            Otorrinolaringología y Cirugía de Cabeza y Cuello, así como por el
+            Consejo Mexicano de Otorrinolaringología.
+          </p>
+        </div>
+
+        <!-- Botón CTA -->
+        <div class="pt-6">
+          <a
+            href="/perfil/"
+            class="group inline-flex items-center gap-3 bg-gradient-to-r from-[#7fc4e8] to-[#5ab0dc] text-white font-semibold px-8 py-4 rounded-lg hover:from-[#5ab0dc] hover:to-[#4a87a8] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+              ></path>
+            </svg>
+            <span
+              >CONOZCA MÁS ACERCA DEL DR. LUMBÁN <span class="font-bold"
+                >AQUÍ</span
+              ></span
+            >
+            <svg
+              class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Imagen del edificio -->
+      <div class="relative group">
+        <!-- Contenedor de imagen con efecto -->
+        <div class="relative overflow-hidden rounded-2xl shadow-2xl">
+          <img
+            src="/about.jpg"
+            alt="Edificio Río Médica donde se encuentra el consultorio del Dr. Lumbán"
+            class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+
+          <!-- Overlay con gradiente -->
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#5c9ec4]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          >
+          </div>
+        </div>
+
+        <!-- Decoración - Borde con colores de marca -->
+        <div
+          class="absolute -bottom-4 -right-4 w-full h-full border-4 border-[#b8d85e] rounded-2xl -z-10 transition-all duration-500 group-hover:scale-105"
+        >
+        </div>
+
+        <!-- Badge opcional -->
+        <div
+          class="absolute top-6 right-6 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg"
+        >
+          <p class="text-[#7fc4e8] font-bold text-sm">+23 AÑOS</p>
+          <p class="text-gray-600 text-xs">de experiencia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
